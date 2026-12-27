@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>Delivery Kalesh</title>
+<meta name="claude:search" content="Delivery Kalesh is a playable low-poly 3D scooter parcel racing game in an Indian city, with Hinglish humour. Race or deathmatch against five bot riders, punch to steal the parcel, and drive with keyboard or touch buttons." />
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="menu" class="screen">
+  <div class="card">
+    <h1>DELIVERY <span>KALESH</span></h1>
+    <p class="tag">Ek parcel. Chhe rider. Zero tameez.</p>
+    <label>Rider ka naam<input id="name" maxlength="12" value="Raju" autocomplete="off" /></label>
+    <label>Company<select id="brand"></select></label>
+    <div class="row" id="modes">
+      <button data-mode="race" class="on">🏁 Race<small>Pehli delivery jeetegi</small></button>
+      <button data-mode="deathmatch">🥊 Deathmatch<small>Sabse der tak parcel pakdo</small></button>
+    </div>
+    <div class="row">
+      <label>Bots<select id="level"><option value="easy">Aasaan</option><option value="normal" selected>Normal</option><option value="hard">Khatarnak</option></select></label>
+      <label>Race jeetne ke liye<select id="target"><option value="1">1 delivery</option><option value="3">3 delivery</option></select></label>
+    </div>
+    <div class="row">
+      <label>Mausam<select id="rain"><option value="0">Saaf</option><option value="1">Baarish</option></select></label>
+      <label>Samay<select id="night"><option value="0">Din</option><option value="1">Raat</option></select></label>
+      <label>Police<select id="police"><option value="1">On</option><option value="0">Off</option></select></label>
+    </div>
+    <label>Route
+      <span class="row"><select id="route"></select><button id="shuffle" type="button">🔀 Shuffle</button></span>
+    </label>
+    <p id="blurb"></p>
+    <details id="garage">
+      <summary>🔧 Garage: <span id="coins">0</span> coins</summary>
+      <div id="shop"></div>
+    </details>
+    <button id="start" class="big">CHALO, START! 🛵</button>
+    <div class="guide">
+      <b>W</b> race <b>S</b> brake/reverse <b>A D</b> mod <b>Shift</b> drift<br />
+      <b>Space</b> punch (parcel ho to daba ke rakho = phenko)<br />
+      <b>F</b> snatch <b>H</b> horn (gaay hatao) <b>M</b> sound <b>L</b> road lock<br />
+      <b>E</b> Papa Ki Pari <b>V</b> camera <b>B</b> auto-brake <b>P</b> pause<br />
+      <span>Phone par screen ke buttons se khelo. Bada view chahiye to phone tedha karo.</span>
+    </div>
+  </div>
+</div>
+
+<div id="hud" class="hidden">
+  <div class="panel tl">
+    <div id="who"></div>
+    <div id="carrier"></div>
+    <div id="dist"></div>
+    <div id="rank"></div>
+  </div>
+  <div class="panel tc"><div id="timer">0:00</div><div id="modeName"></div></div>
+  <div class="tr">
+    <div class="row">
+      <button id="zoomBtn">📷 <span id="zoom">Normal</span></button>
+      <button id="muteBtn">🔊</button>
+      <button id="fullBtn" aria-label="Full screen">⛶</button>
+      <button id="pauseBtn">⏸</button>
+    </div>
+    <ol class="panel" id="board"></ol>
+    <canvas id="map" width="160" height="160"></canvas>
+  </div>
+  <div id="toast"></div>
+  <div id="count"></div>
+  <div class="bottom">
+    <div id="power"><i></i><span>✨ Papa Ki Pari (E)</span></div>
+    <div class="row">
+      <button id="brakeBtn" data-key="brake">🛑 Brake</button>
+      <button id="autoBtn">Auto-brake: ON</button>
+      <button id="roadBtn">Road lock: ON</button>
+      <button class="desk" data-key="snatch" id="snatchBtn">🤏 Snatch (F)</button>
+    </div>
+  </div>
+  <div id="touch">
+    <div class="pad left"><button data-key="left">◀</button><button data-key="right">▶</button></div>
+    <div class="pad right">
+      <button data-key="power">✨</button><button data-key="horn">📢</button><button data-key="drift">DRIFT</button>
+      <button data-key="snatch" id="snatchTouch">🤏<small>SNATCH</small></button><button data-key="punch">👊</button><button data-key="up">GAS</button>
+    </div>
+  </div>
+</div>
+
+<div id="pause" class="screen hidden">
+  <div class="card">
+    <h2>⏸ Chai break</h2>
+    <button id="resume" class="big">Resume</button>
+    <button id="quit">Menu par jao</button>
+  </div>
+</div>
+
+<div id="end" class="screen hidden">
+  <div class="card">
+    <h2 id="banner"></h2>
+    <p id="endInfo"></p>
+    <table id="results"></table>
+    <p id="earned"></p>
+    <button id="again" class="big">Ride Again 🔁</button>
+    <button id="change">Change Route 🗺️</button>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

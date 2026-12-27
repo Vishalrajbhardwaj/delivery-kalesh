@@ -1,0 +1,14 @@
+{
+  "name": "delivery-kalesh",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --open",
+    "build": "vite build && node single.mjs",
+    "preview": "vite preview",
+    "test": "node test/sim.test.js && node test/road.test.js"
+  },
+  "dependencies": { "three": "^0.188.0" },
+  "devDependencies": { "vite": "^8.4.6" }
+}
